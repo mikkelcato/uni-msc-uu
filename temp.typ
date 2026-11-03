@@ -359,21 +359,27 @@ template for lecture notes
   set align(center)
   text(size: 24pt, fill: black, title)
 
-  v(15pt)
+  v(20pt)
 
   par(justify: false)[
     #text(size: 14pt, [Based on lectures by #prof])
   ]
 
   par(justify: false)[
-    #text(size: 10pt, [Notes taken by #name])
+    #text(size: 10pt, [Notes by #name])
   ]
+
+  v(10pt)
+  par(justify: false)[#text(
+    size: 14pt,
+    [#datetime.today().display("[month repr:long] [year]")],
+  )]
 
   v(50pt)
   // abstract
   par(justify: false)[
     #text(
-      size: 12pt,
+      size: 10pt,
       [These notes are not endorsed by the lecturers. All errors are mine.],
     )
   ]
@@ -490,10 +496,16 @@ template for solutions
   set align(center)
   text(size: 24pt, fill: black, title)
 
-  v(15pt)
+  v(20pt)
 
   par(justify: false)[
-    #text(size: 10pt, [Solutions by #name])
+    #text(size: 14pt, [by #name])
+  ]
+
+  v(10pt)
+  par(justify: false)[#text(size: 14pt, [#(
+      datetime.today().display("[month repr:long] [year]")
+    )])
   ]
 
   pagebreak()
@@ -615,6 +627,78 @@ template for chapters (no title page, no outline, etc.)
     },
   )
 
+  show heading: set block(below: 1.2em)
+  show heading.where(level: 1): set text(18pt, black)
+  show heading.where(level: 2): set text(14pt, black)
+
+  show heading.where(level: 1): it => {
+    counter(math.equation).update(0)
+    it
+  }
+
+  // figures
+  set scale(reflow: true)
+  show figure.caption: set text(size: 11pt, style: "italic")
+  //show figure: set block(spacing: 1.3em)
+  show ref.where(form: "normal"): set ref(supplement: it => {
+    if it.func() == figure {
+      "Figure"
+    }
+  })
+
+  // enums
+  set enum(
+    indent: 1.3em,
+    body-indent: 0.75em,
+  )
+
+  show enum: set block(breakable: true)
+  show list: set block(breakable: true)
+
+  // equations
+  show math.equation: set text(font: "New Computer Modern Math")
+  set math.equation(
+    numbering: (..nums) => {
+      let chapter = counter(heading.where(level: 1)).get().first() - 1
+      numbering("(1.1)", chapter, nums.pos().first())
+    },
+  )
+  show: equate.with(
+    breakable: true,
+    sub-numbering: false,
+    number-mode: "label",
+  )
+
+  set align(left)
+
+  show: thm-rules
+  show: exercise-rules
+
+  body
+}
+
+#let small-note(body) = {
+  // page
+  set page(
+    fill: white,
+    paper: "a4",
+    numbering: "1",
+  )
+
+  // text and par
+  set text(
+    size: 12pt,
+    fill: black,
+    font: "New Computer Modern", // LaTeX font
+  )
+
+  set par(
+    first-line-indent: 1.3em,
+    leading: 1.3em,
+    justify: true,
+  )
+
+  // headings
   show heading: set block(below: 1.2em)
   show heading.where(level: 1): set text(18pt, black)
   show heading.where(level: 2): set text(14pt, black)

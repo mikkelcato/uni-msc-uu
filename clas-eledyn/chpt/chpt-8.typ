@@ -120,11 +120,11 @@ Hence,
 
 2. $bold(B) perp bold(E)$.
 
-3. $arg bold(scr(E)) = arg bold(scr(B))$.
+3. $arg bold(scr(E)) = arg bold(scr(B))$!
 
 Because $bold(scr(E))$ lies in a plane we find two linearly independent plane wave polarisations. They can be described by picking an orthonormal basis (completing $bold(n)$)
 $
-  (bold(epsilon.alt)_1, bold(epsilon.alt)_2, bold(n))",  " bold(epsilon.alt)_1 dot bold(epsilon.alt)_2 = 0",  " bold(epsilon.alt)_i dot bold(n) = 0",  " bold(epsilon.alt)_i^2 = bold(n)^2 = 0.
+  (bold(epsilon.alt)_1, bold(epsilon.alt)_2, bold(n))",  " bold(epsilon.alt)_1 dot bold(epsilon.alt)_2 = 0",  " bold(epsilon.alt)_i dot bold(n) = 0",  " bold(epsilon.alt)_i^2 = bold(n)^2 = 1.
 $
 The two polarisations are (with $E_1, E_2 in CC$)
 $
@@ -133,7 +133,7 @@ $
 $
 which form a basis for all linear polarisations.
 
-Any (monochromatic) linearly polarised plane wave can then be written as
+All monochromatic linearly polarised plane waves can then be written as
 $
   bold(E) = (E_1 bold(epsilon.alt)_1 + E_2 bold(epsilon.alt)_2) e^(i (bold(k) dot bold(x) - omega t)),
 $
@@ -154,7 +154,7 @@ $
 $
 implying the imaginary and real waves are perpendicular!
 
-The introduction of '$i$' means the plane wave now has exponential decay (or growth) along $bold(n)_i$
+The introduction of '$i$' means the plane wave now has exponential decay or growth along $bold(n)_i$
 $
   e^(i (k bold(n) dot bold(x) - omega t)) &= underbracket(e^(-k bold(n)_i dot bold(x)), "attentuation") e^(i (k bold(n)_r dot bold(x) - omega t)),
 $
@@ -208,7 +208,7 @@ where $dd(alpha, d: delta) = alpha_2-alpha_1$. This describes an electric field 
   (bold(E))_2 & = plus.minus A sin omega t, $ which is circular polarisation. This can also be written as $ bold(E) &= A (bold(epsilon.alt)_1 plus.minus i bold(epsilon.alt)_2) e^(i (k bold(epsilon.alt_3 dot bold(x) - omega t))) \ &= sqrt(2) A bold(epsilon.alt)_plus.minus e^(i (k bold(epsilon.alt)_3 dot bold(x) - omega t)), $ where we defined $ bold(epsilon.alt)_plus.minus &= 1/sqrt(2) (bold(epsilon.alt)_1 plus.minus i bold(epsilon.alt)_2). $ Here, $bold(epsilon.alt)_+$ describes a circularly polarised wave circling counterclockwise and vice versa for $bold(epsilon.alt)_-$.
 
 3. Consider $dd(alpha, d: delta)$ generic and (or) $A_1 eq.not A_2$. This is elliptic polarisation. Using the polarisation basis $bold(epsilon.alt)_plus.minus$ we can write $ bold(E) (bold(x),t) = (E_+ bold(epsilon.alt)_+ + E_- bold(epsilon.alt)_-) e^(i (bold(k) dot bold(x) - omega t)), $ where $ E_plus.minus = 1/sqrt(2) (E_1 minus.plus i E_2). $ Consider $ E_-/E_+ = r e^(i alpha), $ with $r$ and $alpha$ being the relative magnitude and phase of $E_minus.plus$. Then for $bold(x)=0$ the field $bold(E) (bold(0),t)$ describes an ellipse in the $bold(epsilon.alt)_1 bold(epsilon.alt)_2$-plane with $ (1+r)/(1-r) & = "ratio of principal semiaxes" \
-      alpha/2 & = "angle of orientation of the semiaxes," $ which can easily be seen by expanding $bold(E)(bold(0),t)$.
+      alpha/2 & = "angle of orientation of the semiaxes," $ which can easily be seen by expanding $bold(E)(0,t)$.
 
 === Stokes parameters
 Typically one needs to determine the polarisation of an electromagnetic wave from observation. This is hard.

@@ -4,7 +4,7 @@
 
 = Electrostatics
 == Coulomb's law
-We start our discussion of electrostatics with the hopefully familiar Coulomb's law#footnote[Experimental fact!]
+We'll begin with a review of electrostatics. All things come from Coulomb's law#footnote[Experimental fact!]
 $
   bold(F) = k q_1 q_2 (bold(x)_1 - bold(x)_2)/abs(bold(x)_1 - bold(x)_2)^3,
 $<coulombs-law>
@@ -18,7 +18,7 @@ $
 $
 which is the absolute permittivity of vacuum.
 
-Consider a test charge $q$. By this we mean $q$ is infinitesimally small, meaning its presence has no effect on the field configuration sourced by other charges.#footnote[This is the probe approximation.] We define the electric field at the position $bold(x)$ occupied by $q$ as
+Consider a test charge $q$. By this we mean $q$ is infinitesimally small, meaning its presence has no effect on the field configuration sourced by other charges.#footnote[This is the probe approximation.] We'll define the electric field at the position $bold(x)$ occupied by $q$ as
 $
   bold(F) = q bold(E).
 $
@@ -47,15 +47,15 @@ Now, suppose the electric field is sourced by a single point particle of charge 
 $
   phi_sigma (bold(E)) =^"Coulomb's" k q (bold(r) dot bold(n))/abs(bold(r))^3 dd(a) = k q (cos theta)/abs(bold(r))^2 dd(a) = k q (dd(a_perp))/abs(bold(r))^2 = k q dd(Omega),
 $
-where $theta$ is the angle between $bold(E)$ and $bold(n)$, we also used $dd(a_perp) = abs(bold(r))^2 dd(Omega)$.#footnote[Only the transverse area $dd(a_perp)$ contributes to $dd(Omega)$ and $dd(a_"sphere") prop r^2$.] Here, $dd(Omega) = sin theta' dd(theta', phi.alt')$ is the solid angle subtended by $dd(a)$ as seen by an observer sitting at the point charge.
+where $theta$ is the angle between $bold(E)$ and $bold(n)$, and we've used $dd(a_perp) = abs(bold(r))^2 dd(Omega)$.#footnote[Only the transverse area $dd(a_perp)$ contributes to $dd(Omega)$ and $dd(a_"sphere") prop r^2$.] Here, $dd(Omega) = sin theta' dd(theta', phi.alt')$ is the solid angle subtended by $dd(a)$ as seen by an observer sitting at the point charge.
 
 The total flux is found by integrating over $S$. Hence, over the solid angle as measured in coordinates centered at $q$. When $S$ encloses the charge $q$, the total solid angle is $4 pi$. However, if $q$ is outside $S$ the total solid angle is $0$. The total flux is then
 $
   phi_S (bold(E)) = integral.cont_S bold(E) dot bold(n) dd(a) = cases(display(4 pi k q)"   " &q "enclosed,", 0"  " &q "outside.")
 $
-For a discrete set of charges, the right-hand side becomes a sum over all charges enclosed by $S$. For a continuous charge distribution with density $rho(bold(x)')$ we have
+For a discrete set of charges, the RHS becomes a sum over all charges enclosed by $S$. For a continuous charge distribution with density $rho(bold(x)')$ we'll have
 $
-  rho_S (bold(E)) = integral.cont_S bold(E) dot bold(n) dd(a) = 1/epsilon.alt_0 integral_V rho(bold(x)) dd(x, 3),
+  phi_S (bold(E)) = integral.cont_S bold(E) dot bold(n) dd(a) = 1/epsilon.alt_0 integral_V rho(bold(x)) dd(x, 3),
 $<gauss-law-integral>
 where $V$ is a volume such that $dd(V, d: partial) = S$. This is the integral form of Gauss' law.
 
@@ -113,7 +113,7 @@ $
 $
 Since moving a probe charge in an electric field costs energy, then creating a given charge configuration costs energy. The work done is the total potential energy of the charge configuration. This can be computed by summing the work needed to carry a charge $q_i$ from infinity to its position $bold(x)_i$ in the final configuration, one-by-one
 $
-  U = k sum_(i=1)^n sum_(j<i) underbracket((q_i q_j)/abs(bold(x)_i - bold(x)_j), q_i Phi("from" q_j)) = k/2 sum_(i eq.not j)^n (q_i q_j)/abs(bold(x)_i-bold(x)_j).
+  U = k sum_(i=1)^n sum_(j<i) underbracket((q_i q_j)/abs(bold(x)_i - bold(x)_j), q_i Phi_j) = k/2 sum_(i eq.not j)^n (q_i q_j)/abs(bold(x)_i-bold(x)_j).
 $
 The potential energy of a continuous charge distribution is
 $
@@ -129,14 +129,14 @@ $
 $
 This tells us $abs(bold(E))^2$ can be thought of as the electrostatic energy density!
 
-Going back to the definition of work we find an expression for a finite variation of the scalar potential along a path $cal(p)$
+Going back to the definition of work we find an expression for a finite variation of the scalar potential along a path $gamma$
 $
-  dd(Phi, d: Delta) = - integral_cal(p) bold(E) dot dd(bold(l)).
+  dd(Phi, d: Delta) = - integral_gamma bold(E) dot dd(bold(l)).
 $
 
-Up to an overall shift by a constant $Phi -> Phi + c$, the scalar potential is a single-valued function of $bold(x)$. This means the variation must vanish for closed $cal(p)$
+Up to an overall shift by a constant $Phi -> Phi + c$, the scalar potential is a single-valued function of $bold(x)$. This means the variation must vanish for closed $gamma$
 $
-  0 = integral.cont_cal(p) bold(E) dot dd(bold(l)).
+  0 = integral.cont_gamma bold(E) dot dd(bold(l)).
 $
 Using Stokes' theorem
 $
@@ -146,7 +146,7 @@ this implies the flux vanishes
 $
   0 = integral.cont_S (curl bold(E)) dot bold(n) dd(a),
 $
-integrated over an arbitrary surface $S$ with boundary $dd(S, d: partial) = cal(p)$. This is comforting since we know $curl bold(E) = 0$.#footnote[This leads credence to the scalar potential being single-valued.]
+integrated over an arbitrary surface $S$ with boundary $dd(S, d: partial) = gamma$. This is comforting since we know $curl bold(E) = 0$.#footnote[This leads credence to the scalar potential being single-valued.]
 
 Gauss' law can also be expressed in terms of the scalar potential
 $
@@ -158,9 +158,9 @@ $
 $<laplace>
 
 == Green's functions
-We have already seen some ways to compute $Phi$. However, none of these know how to handle things like discontinuities or boundary conditions (which is a problem!).
+We've already seen some ways to compute $Phi$. However, none of these know how to handle things like discontinuities or boundary conditions (which is a problem!).
 
-So we need more general tools to describe the scalar potential. One way to proceed is based on Green's theorem, which given two arbitrary functions $phi.alt$ and $psi$ says#footnote[The normal derivative is defined as $ pdv(f, n) = bold(n) dot grad f. $ Where $bold(n)$ is the normal to $S$ at $bold(x)$. The theorem can be derived by applying the divergence theorem to $bold(A) = phi.alt grad psi$.]
+Hence, we'll need more general tools to describe the scalar potential. One approach is based on Green's theorem, which given two arbitrary functions $phi.alt$ and $psi$ says#footnote[The normal derivative is defined as $ pdv(f, n) = bold(n) dot grad f. $ Where $bold(n)$ is the normal to $S$ at $bold(x)$. The theorem can be derived by applying the divergence theorem to $bold(A) = phi.alt grad psi$.]
 $
   integral_V (phi.alt laplacian psi - psi laplacian phi.alt) dd(x, 3) = integral.cont_S (phi.alt pdv(psi, n) - psi pdv(phi.alt, n)) dd(a).
 $
@@ -171,11 +171,11 @@ $
   &#h(5em)=integral.cont_S (Phi (bold(x)') pdv(, n') 1/abs(bold(x)-bold(x)') - 1/abs(bold(x)-bold(x)') pdv(Phi (bold(x)'), n')) dd(a')
 $
 Now, using the Poisson equation, the identity $ nabla'^2 1/abs(bold(x-bold(x)')) = - 4 pi delta^((3)) (bold(x)-bold(x)'), $
-and taking $bold(x) in V$, the left-hand side becomes
+and taking $bold(x) in V$, the LHS becomes
 $
   integral_V (-4 pi Phi(bold(x)') delta(bold(x)-bold(x)') + (rho(bold(x)'))/(epsilon.alt_0 abs(bold(x)-bold(x)'))) dd(x', 3) = underbracket(- 4 pi Phi (bold(x)), "vanishes when" bold(x) in.not V) + integral_V (rho(bold(x)'))/(epsilon.alt_0 abs(bold(x)-bold(x)')) dd(x', 3).
 $
-So we obtain an equation for the scalar potential#footnote[Taking $S$ to infinity we the surface integral vanishes.]
+Hence, we obtain an equation for the scalar potential#footnote[Taking $S$ to infinity we the surface integral vanishes.]
 $
   Phi(bold(x)) &= 1/(4 pi epsilon.alt_0) integral_V (rho (bold(x)'))/abs(bold(x)-bold(x)') dd(x', 3) \
   &+ 1/(4 pi) integral.cont_S (1/abs(bold(x)-bold(x)') pdv(Phi (bold(x)'), n') - Phi (bold(x)') pdv(, n') 1/abs(bold(x)-bold(x)')) dd(a'). #<potential-green>
@@ -189,45 +189,46 @@ This expression says we can compute $Phi(bold(x))$ if we know
 
 3. The normal electric field on the surface $S$ bounding $V$.
 
-The latter two are needed to account for the effect of all charges lying outside $V$. So we only need to know the charge distribution inside $V$ to compute the scalar potential, as long as we know the boundary behaviour!#footnote[This is wild since $V$ is completely arbitrary.]
+The latter two are needed to account for the effect of all charges lying outside $V$. Hence, we only need to know the charge distribution inside $V$ to compute the scalar potential, as long as we know the boundary behaviour!#footnote[This is wild.]
 
-When $rho(bold(x)') = 0$, meaning there are no charges in $V$, then the scalar potential satisfies the Laplace equation in $V$. When this is the case, our equation says the scalar potential is fully determined by the boundary behaviour (specifying $Phi$ and $dd(Phi, d: partial)\/dd(n, d: partial)$ on $S$ is known as a Cauchy boundary condition). This turns out to overconstrain the Laplace equation. So our equation does not express $Phi(bold(x))$ in terms of the boundary values, but only expresses a relation between several pieces of a consistent solution to the Poisson equation. Then, when supplying the values of $Phi$ and its normal derivative on $S$, one needs to make sure these are compatible, meaning they correspond to the same solution to the Poisson equation. This makes the equation less useful.
+When $rho(bold(x)') = 0$, meaning there are no charges in $V$, then the scalar potential satisfies the Laplace equation in $V$. When this is the case, our equation says the scalar potential is fully determined by the boundary behaviour. Here, specifying $Phi$ and $dd(Phi, d: partial)\/dd(n, d: partial)$ on $S$ is known as a Cauchy boundary condition. This actually overconstrains the Laplace equation, which is problematic. #footnote[Our equation doesn't express $Phi(bold(x))$ in terms of the boundary values, but merely expresses a relation between several pieces of a consistent solution to the Poisson equation. Then, when supplying the values of $Phi$ and its normal derivative on $S$, one needs to make sure these are compatible, meaning they correspond to the same solution to the Poisson equation.] However, in order to specify a unique solution to the Poisson equation, we only need to specify either Dirichlet boundary conditions for the potential, or Neumann bondary conditions for the normal derivative.#footnote[This can be shown using Green's theorem.] Hence, our equation would become much more useful if it only involved one of these (not both!).
 
-However, in order to specify a unique solution to the Poisson equation, we only need to specify either boundary conditions for the potential (known as Dirichlet boundary conditions), or for its normal derivative (known as Neumann boundary conditions).#footnote[This can be shown using Green's theorem, see Jackson.] Our equation would then become immensely more useful if it involves Dirichlet or Neumann boundary conditions (not both!).
 
-This can be solved by using the Green's function for the Laplacian
+The solution to all our problems is found by using the Green's function for the Laplacian defined by
 $
   nabla'^2 G(bold(x),bold(x)') = - 4 pi delta^((3)) (bold(x)-bold(x)').
 $<laplacian-green>
-Now, when deriving our equation for the scalar potential the important property of $psi$ we needed was
+When deriving our equation for the scalar potential we used
 $
   nabla'^2 psi = - 4 pi delta^((3)) (bold(x)-bold(x)').
 $
-So the derivation is completely analogous if we replaced $psi$ by the Green's function. However, the Green's function works up to addition by an arbitrary function which solves the Laplace equation
+Hence, the derivation is analogous with $psi$ replaced by the Green's function. However, the Green's function works up to addition by an arbitrary function which also solves the Laplace equation
 $
   G(bold(x),bold(x)') tilde G(bold(x),bold(x)') + F(bold(x),bold(x)')",  " nabla'^2 F(bold(x),bold(x)') = 0.
 $
 This is nice since we can pick $F(bold(x),bold(x)')$ to remove either $Phi(bold(x)')$ or $dd(Phi(bold(x')), d: partial)\/dd(n', d: partial)$ at $S$!#footnote[These $F(bold(x),bold(x)')$ represent the contribution to the scalar potential inside $V$ due to sources outside $V$.]
 
-We consider
+We are lead to consider
 $
   Phi(bold(x)) &= 1/(4 pi epsilon.alt_0) integral_V rho(bold(x)') G(bold(x),bold(x)') dd(x', 3) \
   &+ 1/(4 pi) integral.cont_S (G(bold(x),bold(x)') pdv(Phi(bold(x)'), n') - Phi(bold(x')) pdv(, n') G(bold(x),bold(x'))) dd(a').
 $
-Picking $F(bold(x),bold(x)')$ such that $ G_D (bold(x),bold(x)') = 0",  for" bold(x)' in S $<dirichlet-green> we find an equation for the scalar potential only in terms of $Phi$ on $S$ (Dirichlet boundary condition)
+Choosing $F(bold(x),bold(x)')$ such that $ G_D (bold(x),bold(x)') = 0",  for" bold(x)' in S $<dirichlet-green> we find an equation for the scalar potential only in terms of $Phi$ on $S$
 $
   Phi(bold(x)) = 1/(4 pi epsilon.alt_0) integral_V rho(bold(x)') G_D (bold(x),bold(x)') dd(x', 3) - 1/(4 pi) integral.cont_S Phi(bold(x)') pdv(, n') G_D (bold(x),bold(x)') dd(a').
 $<dirichlet-potential>
 
-While picking $F(bold(x),bold(x)')$ such that#footnote[Picking $ pdv(G_N, n') (bold(x),bold(x)') = 0, $ leads to issues, immediate by Gauss' theorem.]
+This corresponds to a description based on Dirichlet boundary conditions.
+
+Likewise, choosing $F(bold(x),bold(x)')$ such that#footnote[Picking $ pdv(G_N, n') (bold(x),bold(x)') = 0, $ leads to issues, immediate by Gauss' theorem.]
 $
   pdv(G_N, n') (bold(x),bold(x)') = - (4 pi)/A_S",  for" bold(x)' in S,
 $<neumann-green>
-where $A_S$ is the area of $S$, we find an equation for the scalar potential only in terms of $dd(Phi, d: partial)\/dd(n', d: partial)$ on $S$ (Neumann boundary condition), and the average of the potential on $S$
+where $A_S$ is the area of $S$, we find an equation for the scalar potential only in terms of $dd(Phi, d: partial)\/dd(n', d: partial)$ on $S$, and the average of the potential on $S$
 $
   Phi(bold(x)) &= 1/(4 pi epsilon.alt_0) integral_V rho(bold(x)') G_N (bold(x),bold(x)') dd(x', 3) \
   &+ expval(Phi)_S + 1/(4 pi) integral.cont_S G_N (bold(x),bold(x)') pdv(Phi(bold(x)'), n') dd(a'). #<neumann-potential>
 $
-However, since the scalar potential is only defined up to a constant the term $expval(Phi)_S$ is meaningless, so we simply ignore it.
+However, since the scalar potential is only defined up to a constant the term $expval(Phi)_S$ is meaningless, so we'll simply ignore it. This corresponds to a description based on Neumann boundary conditions.
 
 The main problem now is of course determining $G(bold(x),bold(x)')$.

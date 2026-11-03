@@ -147,12 +147,12 @@ $
 The effect is largest when $theta tilde.eq theta_0$.
 
 == Fields and interfaces
-Recall we found
+Recall, we've found
 $
     (bold(D)_2 - bold(D)_1) dot bold(n) & = sigma \
-    (bold(E)_2-bold(E)_1) times bold(n) & = 0 \
+    bold(n) times (bold(E)_2-bold(E)_1) & = 0 \
     (bold(B)_2 - bold(B)_1) dot bold(n) & = 0 \
-  (bold(H)_2 - bold(H)_1) times bold(n) & = bold(K),
+  bold(n) times (bold(H)_2 - bold(H)_1) & = bold(K),
 $
 within electro- and magnetostatics respectively. These still hold in electrodynamics.
 
@@ -208,7 +208,7 @@ $
   bold(E)_1 & = bold(E) + bold(E)'' \
   bold(E)_2 & = bold(E)',
 $
-with all (linearly polarised) $bold(E)$ being defined previously.
+with all linearly polarised $bold(E)$ being defined previously.
 
 We know the phases are the same when $z = 0$. The condition on $bold(D)_perp$ becomes
 $
@@ -228,7 +228,7 @@ $
   0 &= [1/mu (bold(B)_0 + bold(B)''_0) - 1/mu' bold(B)'_0] times bold(n) \
   &= 1/omega [1/mu (bold(k) times bold(E)_0 + bold(k)'' times bold(E)''_0) - 1/mu' bold(k)' times bold(E)'_0] times bold(n).
 $
-These equation encode all dynamical information on the reflected and refracted waves!
+These equations encode all dynamical information on the reflected and refracted waves!
 
 1. Consider $bold(E)_0$ perpendicular to the plane of incidence. One can eventually obtain (after substituting everything into "parallel" equations) $ E'_0/E_0 &= (2 n cos theta)/(n cos theta + mu/mu' sqrt(n'^2 - n^2 sin^2 theta)) \
   E''_0/E_0 &= (n cos theta - mu/mu' sqrt(n'^2 - n^2 sin^2 theta))/(n cos theta + mu/mu' sqrt(n'^2 - n^2 sin^2 theta)). $ These are Fresnel's formulae for perpendicular polarisation.

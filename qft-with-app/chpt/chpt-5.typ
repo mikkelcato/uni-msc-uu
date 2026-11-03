@@ -5,6 +5,8 @@
 = Quantum mechanics ($d=1$ QFT)
 With the machinery in place we are ready to tackle quantum mechanics as a one dimensional quantum field theory. The idea is to take everything we did in $n$ dimensions  and "assume" similar things still hold in infinite dimensions.
 
+Here, $d = 1$ refers to our action!
+
 == Wick rotation
 Consider
 $
@@ -53,14 +55,16 @@ We can determine $B$ by
 $
   integral (1/2 dot(q)^2 + 1/2 q^2 m^2) dd(t) &=^"integration by parts" integral 1/2 q(t) underbracket([-pdv(, t, 2) + m^2], B) q(t) dd(t).
 $
-$B^(-1)$ (which we actually need) is found by (on $RR$)
+$B^(-1)$ (which we actually need) is found by
 $
   [-pdv(, t, 2) + m^2] underbracket(G (t), B^(-1)) = delta(t).
 $
 The solution is simple#footnote[Here, including '$i$' implies there is no solution.]
 $
-  G(t) = 1/(2 m) exp(-m abs(t)).
+  G(t) = 1/(2 m) exp(-m abs(t)),
 $
+on $RR$!
+
 We will assume
 $
   expval(q(t_1) dots q(t_n)) = sum_(Gamma in G_(>= 3) (k)) hbar^(b(Gamma))/abs("Aut" Gamma) F_Gamma (t_1,dots, t_n),
@@ -205,7 +209,7 @@ On $S^1$ the solution would be periodic
 $
   G(t+2 pi) = G(t),
 $
-and thereby different (i.e. boundary conditions matter).
+and clearly changed. We'll consider this shortly.
 
 Consider the Fourier transform of $G(t)$
 $
@@ -219,9 +223,230 @@ Hence, we find
 $
   (E^2 + m^2) G(E) = 1,
 $
-or simply
+or simply#footnote[This is one way to derive $G(t)$.]
 $
   G(E) = 1/(E^2 + m^2).
 $
-This is one way to derive $G(t)$.
+Consider the graph
+
+#let mom1 = diagram(
+  node-fill: black,
+  spacing: 5em,
+  node-inset: 1em,
+
+  node((1, 0), $s_1$, radius: 0.2em),
+  node((2, 0), $s_2$, radius: 0.2em),
+  node((0, -.5), $t_1$, radius: 0em),
+  node((0, .5), $t_2$, radius: 0em),
+  node((3, -.5), $t_3$, radius: 0em),
+  node((3, .5), $t_4$, radius: 0em),
+
+  edge((0, -.5), (1, 0)),
+  edge((0, .5), (1, 0)),
+  edge((2, 0), (3, -.5)),
+  edge((2, 0), (3, .5)),
+  edge((1, 0), (2, 0), bend: 90deg),
+  edge((1, 0), (2, 0), bend: -90deg),
+)
+
+#figure(
+  mom1,
+)
+
+We'll use this guy to "determine" the Feynman rules in momentum space. We find
+$
+  F_Gamma &tilde integral dd(s_1, s_2) G(t_1-s_1) G(t_2-s_1) G^2 (s_1-s_2) G(s_2-t_3) G(s_2-t_4) \
+  &tilde^"Fourier" integral dd(s_1, s_2) integral dd(E_1)/(E_1^2 +m^2) e^(-i E_1 (t_1-s_1)) integral dd(E_2)/(E_2^2 + m^2) e^(-i E_2 (t_2-s_1)) \
+  &#h(5.5em) times integral dd(Q_1)/(Q_1^2 + m^2) e^(-i Q_1 (s_1 - s_2)) integral dd(Q_2)/(Q_2^2 + m^2) e^(-i Q_2 (s_1 - s_2)) \
+  &#h(5.5em) times integral dd(E_3)/(E_3^2 + m^2) e^(-i E_3 (s_2 - t_3)) integral dd(E_4)/(E_4^2 + m^2) e^(-i E_4 (s_2 - t_4))
+$
+We'll think of this as having labelled the edges in our graph as
+
+#let mom2 = diagram(
+  node-fill: black,
+  spacing: 5em,
+  node-inset: 1em,
+
+  node((1, 0), radius: 0.2em),
+  node((2, 0), radius: 0.2em),
+
+  edge((0, -.5), (1, 0), $E_1$),
+  edge((0, .5), (1, 0), $E_2$, label-sep: -2.5em),
+  edge((2, 0), (3, -.5), $E_3$),
+  edge((2, 0), (3, .5), $E_4$, label-sep: -2.5em),
+  edge((1, 0), (2, 0), $Q_1$, bend: 90deg),
+  edge((1, 0), (2, 0), $Q_2$, bend: -90deg),
+)
+
+#figure(
+  mom2,
+)
+
+The integrals over $s_1$ and $s_2$ can be computed as
+$
+  integral dd(s_1) (dots.c) & = delta(Q_1 + Q_2 - E_1 - E_2) \
+  integral dd(s_2) (dots.c) & = delta(Q_1 + Q_2 - E_3 - E_4),
+$
+implying
+$
+  F_Gamma &tilde integral dd(E_1 dots, E_4) e^(-i E_1 t_1 - i E_2 t_2 + i E_3 t_3 + i E_4 t_4)/((E_1^2 + m^2)(E_2^2 + m^2)(E_3^2 + m^2)(E_4^2 + m^2)) \
+  &times integral dd(Q_1, Q_2) /((Q_1^2 + m^2)(Q_2^2 + m^2)) delta(Q_1+Q_2 - E_1 - E_2) delta(Q_1+Q_2-E_3-E_4).
+$
+We'll integrate over $Q_2$ and the $delta$-functions imply
+$
+  E_1+E_2 - E_3 -E_4 = 0,
+$
+and
+$
+  Q_2 = E_1+E_2 - Q_1.
+$
+This constrains our graph. Here, the signs will be encoded in our graph by arrows as
+
+#let mom3 = diagram(
+  node-fill: black,
+  spacing: 5em,
+  node-inset: 1em,
+
+  node((1, 0), radius: 0.2em),
+  node((2, 0), radius: 0.2em),
+
+  edge((0, -.5), (1, 0), $E_1$, "->-"),
+  edge((0, .5), (1, 0), $E_2$, "->-", label-sep: -2.5em),
+  edge((2, 0), (3, -.5), $E_3$, "-<-"),
+  edge((2, 0), (3, .5), $E_4$, "-<-", label-sep: -2.5em),
+  edge((1, 0), (2, 0), $Q_1$, bend: 90deg),
+  edge((1, 0), (2, 0), $E_1+E_2-Q_1$, bend: -90deg),
+)
+
+#figure(
+  mom3,
+)
+
+Then the $delta$-functions enforce "energy" conservation in the obvious way.
+
+The amplitude becomes
+$
+  F_Gamma &tilde integral dd(E_1 dots, E_4) (dots.c) times underbracket(delta(E_1+E_2-E_3-E_4) integral dd(Q_1)/(Q_1^2+m^2) 1/((E_1+E_2-Q_1)^2 + m^2), "interesting part").
+$
+
+Our Feynman rules can be summarised as
+
+1. Add arrows. All external edges "go inward".
+2. Add $E_i$ on external edges and $Q_j$ on internal.
+3. All vertices carry $delta$-functions and enforce conservation of "energy".
+
+4. Add all external propagators $ integral dd(E_j)/(2 pi) e^(-i E_j t_j)/(E_j^2 + m^2), $ and internal propagators $ 1/(Q_j^2 + m^2). $
+
+5. Lastly, integrate over all independent $Q_i$ with the measure $ dd(Q_i)/(2 pi) $
+
+The correlator would then be computed by
+$
+  expval(q(E_1) dots.c q(E_n)) = sum_(Gamma in G_(>= 3) (k)) hbar^(b(Gamma))/abs("Aut" Gamma) F_Gamma (E_1,dots, E_n).
+$
+Hence, only the amplitude $F_Gamma$ changes.
+
+== On formalism
+We previously considered a generating function. We'll now consider a generating functional
+$
+  Z[J] & = integral dd(q, d: cal(D)) exp[-S_E [q] + integral_RR q(t) J(t) dd(t)].
+$
+Before in $RR^d$ we'd use
+$
+  expval(x^(i_1) dots x^(i_k)) = evaluated(pdv(, J_(i_1) dots, J_i_k, total: n) Z[J])_(J=0).
+$
+Now, we'll use functional derivatives defined by
+$
+  dv(J(s), J(t), d: delta) = delta(s-t),
+$
+implying
+$
+  expval(q(t_1) dots q(t_k)) &= 1/Z[0] evaluated(pdv(, J(t_1) dots, J(t_k), d: delta, total: n) Z[J])_(J=0) \
+  expval(q(t_1) dots q(t_k))_"connected" &= evaluated(pdv(, J(t_1) dots, J(t_k), d: delta, total: n) log Z[J]/Z[0])_(J=0) \
+  &= 1/hbar W_0 [J] + dots.c
+$
+
+== On $S^1$
+Computing
+$
+  Z = integral dd(q, d: cal(D)) e^(-S_E),
+$
+requires knowing which space of functions we integrate on. We've so far considered functions
+$
+  q: RR -> RR.
+$
+We'll now consider periodic functions $q(t+L)=q(t)$ or functions
+$
+  q:S^1 -> RR.
+$
+These functions can be expanded as
+$
+  q(t) = sum_(n in ZZ) q_n exp((2 pi i t n)/L) tilde "Fourier"
+$
+We assume $q = overline(q)$ is real implying
+$
+  overline(q)_n = q_(-n).
+$
+Then
+$
+  S_E &= integral_0^L dd(t) (1/2 dot(q)^2 + 1/2 m^2 q^2) \
+  &= 1/2 integral_0^L dd(t) q(t) [-pdv(, t, 2) + m^2] q(t) \
+  &= 1/2 integral_0^L dd(t) sum_n q_n exp((2 pi i n t)/L) sum_k [((2 pi k)/L)^2 + m^2] q_n exp((2 pi i k t)/L) \
+  &= L/2 sum_n [((2 pi n)/L)^2 + m^2] underbracket(q_n q_(-n), abs(q_n)^2),
+$
+and
+$
+  Z & = product_n integral dd(q_n) exp{-L/2 [((2 pi n)/L)^2 + m^2] abs(q_n)^2} \
+    & = product_n integral dd(q_n) exp{-L/2 lambda_n abs(q_n)^2} \
+    & tilde product_n 1/sqrt(lambda_n)
+$
+This can be understood physically by computing this in another way. We'll use
+$
+  S_E = 1/2 integral_0^L dd(t) q(t) cal(O) q(t),
+$
+with
+$
+  cal(O) = -pdv(, t, 2) + m^2.
+$
+Hence, by analogy with $RR^d$ we find
+$
+  Z tilde 1/sqrt(det cal(O)).
+$
+With
+$
+  cal(O) f_n = lambda_n f_n,
+$
+we'll have
+$
+  det cal(O) = product_n lambda_n.
+$
+The eigenfunctions $f_n$ are easily seen to be
+$
+  f_n = exp((2 pi i n t)/L),
+$
+implying
+$
+  lambda_n = [((2 pi n)/L)^2 + m^2].
+$
+Hence, as before
+$
+  Z tilde product_n 1/sqrt(lambda_n)
+$
+Consider $lambda_n$ and
+$
+  sin pi i x & = product_n (i x - n) \
+             & = underbracket(i x, n = 0) product_(n > 0) (i x - n)(i x + n) \
+             & = i x product_(n > 0) (-1)/x^2 (1 + n^2/x^2) \
+             & = -1/i sinh pi x,
+$
+implying
+$
+  Z & tilde 1/(2 sinh (L m\/2)) \
+    & tilde e^(-L m\/2) [1 + e^(-L m) + e^(-2 L m) + dots.c],
+$
+which is the partition function on $S^1$. This is simply the partition function for a harmonic oscillator! Hence,
+$
+  integral_S_1 dd(q, d: cal(D)) e^(-S_E [q]) = tr_cal(H) e^(-L H_"osc").
+$
+
+
 

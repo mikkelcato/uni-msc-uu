@@ -35,7 +35,7 @@ $
   1/(sin theta) dv(, theta) (sin theta dv(P, theta)) + [l(l+1) - m^2/(sin^2 theta)] P &= 0 \
   dv(U, r, 2) - (l(l+1))/r^2 U &= 0.
 $
-The radial equation is solved by
+The $r$-equation is solved by
 $
   U(r) = A r^(l+1) + B r^(-l),
 $
@@ -68,8 +68,6 @@ and complete. This implies any function $f(x)$ can be represented by a Legendre 
 $
   f(x) = sum_(l=0)^oo A_l P_l (x).
 $
-For more details, see Jackson.
-
 The solutions to the generalised Legendre equation ($m^2 eq.not 0$) are the associated Legendre functions#footnote[Where $m = -l, dots.c, 0, dots.c, l$.]
 $
   P_l^m (x) =^(m > 0) (-1)^m (1-x^2)^(m\/2) dv(, x, m) P_l (x).
@@ -82,17 +80,17 @@ The generalised Legendre equation only depends on $m^2$, meaning $P_l^(-m)$ and 
 $
   P_l^(-m) (x) = (-1)^m ((l-m)!)/((l+m)!) P_l^m (x).
 $
-These are orthogonal (in $l$)
+These are orthogonal in $l$
 $
   integral_(-1)^1 P_(l')^m (x) P_l^m (x) dd(x) = 2/(2l+1) ((l+m)!)/((l-m)!) delta_(l' l).
 $
 
 == The spherical harmonics
-We have found our solution to the Laplace equation can be written as
+We've found our solution to the Laplace equation can be written as
 $
   f(r,theta,phi.alt) = U(r)/r P_l^m (cos theta) Q_m (phi.alt).
 $
-Recall the $Q_m (phi.alt)$ are complete and orthogonal in $m$ on $0 <= phi.alt <= 2 pi$, while the $P_l^m (cos theta)$ are complete and orthogonal in $l$ (for each $m$) on $-1 <= cos theta <= 1$. This implies the $P_l^m Q_m$ are complete and orthogonal on the unit-sphere in $l$ and $m$.
+Recall, the $Q_m (phi.alt)$ are complete and orthogonal in $m$ on $0 <= phi.alt <= 2 pi$, while the $P_l^m (cos theta)$ are complete and orthogonal in $l$ for each $m$ on $-1 <= cos theta <= 1$. This implies the $P_l^m Q_m$ are complete and orthogonal on the unit-sphere in both $l$ and $m$.
 
 The normalised $P_l^m Q_m$ are called the spherical harmonics
 $
@@ -118,29 +116,37 @@ where
 $
   A_(l m) = integral dd(Omega) Y_(l m)^* (theta,phi.alt) g(theta,phi.alt).
 $
+Likewise, any function $f(r,theta,phi.alt)$ can be expanded as
+$
+  f(r,theta,phi.alt) = sum_(l=0)^oo sum_(m=-l)^l f_(l m) (r) Y_(l m) (theta,phi.alt),
+$
+with
+$
+  f_(l m) (r) = A_(l m) r^l + B_(l m) r^(-l-1).
+$
 
 == The addition theorem and Green's functions
 Consider two points $bold(x)$ and $bold(x)'$, with an angle $gamma$ between them. Then
 $
   P_l (cos gamma) = (4 pi)/(2 l + 1) sum_(m=-l)^l Y_(l m)^* (theta', phi.alt') Y_(l m) (theta,phi.alt),
 $
-which is the addition theorem, see Jackson for a proof.
+which is the addition theorem.
 
-Now, we would like an expansion of
+Now, we'd like an expansion of
 $
   G_D (bold(x),bold(x)') = 1/abs(bold(x)-bold(x)').
 $
-We will show
+We'll show
 $
   1/abs(bold(x)-bold(x)') = sum_(l=0)^oo (r^l_<)/r_>^(l+1) P_l (cos gamma).
 $
-We can rotate our axes until $bold(x)'$ lies along the $z$-axis. Then the potential satisfies the Laplace equation (unless $bold(x) = bold(x)'$ where we find a $delta$-function), and has azimuthal symmetry ($m=0$). This means we can expand the potential as
+We can rotate our axes until $bold(x)'$ lies along the $z$-axis. Then the potential satisfies the Laplace equation (unless $bold(x) = bold(x)'$ where we find a $delta$-function), and has azimuthal symmetry ($m=0$). Hence, we can expand the potential as
 $
-  1/abs(bold(x)-bold(x)') = sum_(l=0)^oo (A_l r^l + B_l r^(-(l+1))) P_l (cos gamma).
+  1/abs(bold(x)-bold(x)') = sum_(l=0)^oo (A_l r^l + B_l r^(-l-1)) P_l (cos gamma).
 $
 Take $bold(x)$ to be on the $z$-axis then
 $
-  1/abs(bold(x)-bold(x)') =^(bold(x) "on" z"-axis") sum_(l=0)^oo (A_l r^l + B_l r^(-(l+1))),
+  1/abs(bold(x)-bold(x)') =^(bold(x) "on" z"-axis") sum_(l=0)^oo (A_l r^l + B_l r^(-l-1)),
 $
 while
 $
@@ -150,7 +156,7 @@ which can be expanded
 $
   1/abs(bold(x)-bold(x)') = 1/r_> sum_(l=0)^oo (r_</r_>)^l.
 $
-When $bold(x)$ is off the $z$-axis we simply multiply by $P_l (cos gamma)$ (since the coefficients $A_l$ and $B_l$ are unchanged), and we are done.
+When $bold(x)$ is off the $z$-axis we simply multiply by $P_l (cos gamma)$ since the coefficients $A_l$ and $B_l$ are unchanged, and we're done.
 
 Then by the addition theorem we obtain
 $

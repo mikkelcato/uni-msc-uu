@@ -4,7 +4,7 @@
 
 = Maxwell's equations
 == Faraday's law
-We have seen the following-ish:
+We have seen the following:
 $
   bold(E) ->^"force" q "moves" -> bold(J) -> bold(B),
 $
@@ -74,7 +74,7 @@ We know Faraday's law only plays a role when $bold(B)$ is time-dependent. Theref
 $
   underbracket(div (curl bold(H)), "always" 0) = div bold(J) eq.not 0.
 $
-Hence, we need to modify Ampére's law. The necessary modification simply turns out be consistency with Gauss' law. Assuming $div bold(D) = rho$ is still valid (i.e. taking Gauss' law as a definition), we find by charge conservation
+Hence, we need to modify Ampére's law. The necessary modification simply turns out be consistency with Gauss' law. Assuming $div bold(D) = rho$ is still valid we find by charge conservation
 $
   div (bold(J) + pdv(bold(D), t)) =^! 0.
 $
@@ -91,7 +91,7 @@ $
   curl bold(H) & = bold(J) + pdv(bold(D), t) "       (Ampére-Maxwell's law)" \
   curl bold(E) & = - pdv(bold(B), t). "          (Faraday's law)"
 $
-Alongside Lorentz' force law (on a single charged particle) these describe all phenomena in classical electrodynamics.
+Alongside Lorentz' force law these describe all phenomena in classical electrodynamics.
 
 == Potentials and wave equations
 We already know
@@ -114,7 +114,7 @@ $
 $
 leaves both $bold(E)$ and $bold(B)$ unchanged. The choice of $Lambda(bold(x), t)$ is a redundancy in our description of the physical fields in terms of potentials. This is usually called gauge freedom.
 
-Using $bold(A)$ and $Phi$ we immediately obtain the homogeneous Maxwell equations by definition. The inhomogeneous Maxwell equations become (in vacuum)
+Using $bold(A)$ and $Phi$ we immediately obtain the homogeneous Maxwell equations by definition. The inhomogeneous Maxwell equations become
 $
   laplacian Phi + pdv(, t) (div bold(A)) &= -rho/epsilon.alt_0 \
   laplacian bold(A) - 1/c^2 pdv(bold(A), t, 2) - grad (div bold(A) + 1/c^2 pdv(Phi, t)) &= - mu_0 bold(J).
@@ -168,11 +168,11 @@ Maxwell's equations in the Lorenz gauge have the form
 $
   square Psi = - 4 pi f(bold(x),t).
 $
-We would like to determine the Green's function for $square$
+We'd like to determine the Green's function for $square$
 $
   square G(bold(x),t; bold(x)',t') = - 4 pi delta^((3)) (bold(x)-bold(x)') delta(t-t'),
 $
-with "no boundary" conditions.#footnote[Neumann boundary conditions at infinity]
+with "no boundary" conditions.#footnote[Neumann boundary conditions at infinity.]
 
 By symmetry $G$ can only depend on distances
 $
@@ -191,9 +191,9 @@ $
 $
 which defines $G_k (R)$. The solutions are#footnote[Note, when $k = 0$ we recover the Poisson equation for a pointlike particle. This is also similar to the Yukawa potential.]
 $
-  G_k^((plus.minus)) (R) = 1/R e^(plus.minus i k R).
+  G_k^((plus.minus)) (R) = 1/R e^(plus.minus i k R),
 $
-Then transforming back we find
+and transforming back we find
 $
   G^((plus.minus)) (bold(R),tau) &= 1/(2 pi) integral G_k^((plus.minus)) (R) e^(-i omega tau) dd(omega) \
   &= 1/(2 pi) integral 1/R e^(i (plus.minus k R - omega tau)) dd(omega) \
@@ -205,9 +205,9 @@ $
 
 2. Correlation is non-trivial when wave propagation occurs with the speed of light $ G^((plus.minus)) (bold(R),tau) = 0",   if" abs(dd(bold(x), d: Delta)) eq.not c dd(t, d: delta). $
 
-3. Since $ abs(bold(x)-bold(x)')/c > 0, $ we have $ G^((+)) (bold(R),tau) = 0",   if" t < t'. $ There is no signal propagation for times $t$ before a source at $t'$, only afterwards! This is why $G^((+))$ is called the retarded Green's function (what happens after the impulse?).
+3. Since $ abs(bold(x)-bold(x)')/c > 0, $ we have $ G^((+)) (bold(R),tau) = 0",   if" t < t'. $ There is no signal propagation for times $t$ before a source at $t'$, only afterwards! This is why $G^((+))$ is called the retarded Green's function.
 
-4. Likewise $ G^((-)) (bold(R),tau) = 0",   if" t > t'. $ There is no signal propagation for times $t$ after a source at $t'$, only before. This is why $G^((-))$ is called the advanced Green's function (what happens before the impulse?).
+4. Likewise $ G^((-)) (bold(R),tau) = 0",   if" t > t'. $ There is no signal propagation for times $t$ after a source at $t'$, only before. This is why $G^((-))$ is called the advanced Green's function.
 
 To see how this works consider a localised source $f(bold(x),t)$. We assume
 $
@@ -230,17 +230,17 @@ $
 
 A similar expression with $Phi_"out"$ and $G^((-))$ can also be found.
 
-When doing electrodynamics in the Lorenz gauge, we are (usually) interested in situations where $Psi_"in" = 0$. Then applying the above we find
+When doing electrodynamics in the Lorenz gauge, we're (usually) interested in situations where $Psi_"in" = 0$. Then applying the above we find
 $
-  Phi (bold(x),t) &= 1/(4 pi epsilon.alt) integral dd(x', 3) 1/R [rho(bold(x)', t')]_"ret" \
+  Phi (bold(x),t) &= 1/(4 pi epsilon.alt_0) integral dd(x', 3) 1/R [rho(bold(x)', t')]_"ret" \
   bold(A) (bold(x),t) &= mu_0/(4 pi) integral dd(x', 3) 1/R [bold(J) (bold(x)',t')]_"ret",
 $
-where $[dots]_"ret"$ means we evalute the term with $ t' = t-abs(bold(x)-bold(x)')/c = t- R/c. $
+where $[dots]_"ret"$ means we evalute with $ t' = t-abs(bold(x)-bold(x)')/c = t- R/c. $
 
 // måske Jefimenko.
 
 
-== Appendix: The Helmholtz equation
+== The Helmholtz equation
 The Helmholtz equation is
 $
   (laplacian + k^2) G_k (r) = -4 pi delta^((3)) (bold(r)).

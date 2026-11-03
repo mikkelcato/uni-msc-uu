@@ -7,7 +7,7 @@
 We have known for a long time that magnetic fields are sourced by electric charges in motion. However, a corresponding "magnetic charge" has never been found! This fundamental observation is what underlies all differences between electro- and magnetostatics.
 
 == Current and charge conservation
-We define a current density $bold(J)$, which is related to the current through a surface $S$ as
+We define a current density $bold(J)$, which is related to the current through a surface $S$ as#footnote[By $dd(Q) = rho dd(V) = rho (bold(v) dot bold(n)) dd(a, t)$ we find $ bold(J) = rho bold(v). $]
 $
   I(S) = dv(q(S), t) = integral_S bold(n) dot bold(J) dd(a) = phi_S (bold(J)).
 $
@@ -27,7 +27,7 @@ So we do allow moving charges if and only if there are no sinks or sources! Requ
 
 == Biot-Savart and Ampére's laws
 === Biot-Savart's law
-Consider a (steady) $bold(J)$ flowing in space. We imagine a small cylinder, of height $dd(l)$ and base area $dd(S)$, which is aligned (i.e. parallel) with the flow lines of the current. We will denote the infinitesimal line element by $dd(bold(l))$.
+Consider a (steady) $bold(J)$ flowing in space. We imagine a small cylinder, of height $dd(l)$ and base area $dd(S)$, which is aligned (i.e. parallel) with the flow lines of the current. We'll denote the infinitesimal line element by $dd(bold(l))$.
 
 The current through $dd(S)$ is
 $
@@ -43,14 +43,14 @@ with the cylinder placed at $bold(x) = 0$. This law resembles Coulomb's law, wit
 For an infinitely long and thin wire, the magnetic flux density at a distance $R$ is given by
 $
   abs(bold(B)) &= mu_0/(4 pi) integral_RR abs((I dd(bold(l))) times bold(x))/abs(bold(x))^3 \
-  &= mu_0/(4 pi) integral_RR ((I dd(l)) times x sin theta)/x^3 \
+  &= mu_0/(4 pi) integral_RR ((I dd(l)) dot x sin theta)/x^3 \
   &= mu_0/(4 pi) integral_RR (I R)/(R^2+l^2)^(3\/2) dd(l) \
   &= mu_0/(2 pi) I/R,
 $
 with the direction given by the right-hand rule.
 
 === The vector potential
-Computing $bold(B)$ requires integrating the Biot-Savart law (as in the example) over all line elements. However, typically one deals with current distributions $bold(J)$, describing charges moving in space. Here, $bold(J)$ is a vector field over $RR^3$, and denoting the line elements along the flow lines of $bold(J)$ by $dd(bold(l))$ we can write
+Computing $bold(B)$ requires integrating the Biot-Savart law  over all line elements. However, typically one deals with current distributions $bold(J)$, describing charges moving in space. Here, $bold(J)$ is a vector field over $RR^3$, and denoting the line elements along the flow lines of $bold(J)$ by $dd(bold(l))$ we can write
 $
   I dd(bold(l)) = bold(J) dd(S) dot dd(l) = bold(J) dd(x, 3),
 $
@@ -93,11 +93,11 @@ $
 $
 This relates the circulation of $bold(B)$ to the current through the surface $S$, and usually provides a quicker way to compute $bold(B)$.
 
-We can also write Ampére's law in terms of $bold(A)$. Using the Coulomb gauge (i.e. gauge fixing)
+We can also write Ampére's law in terms of $bold(A)$. Using the Coulomb gauge
 $
   div bold(A) = 0,
 $
-we have
+we'll have
 $
   mu_0 bold(J) = - laplacian bold(A).
 $
@@ -107,14 +107,14 @@ $
 $
 which can be written as
 $
-  bold(A) (bold(x)) =^"Coulomb" (mu_0 I)/(4 pi) integral_C (dd(bold(l)))/abs(bold(x)-bold(x)'),
+  bold(A) (bold(x)) =^"Coulomb" (mu_0 I)/(4 pi) integral (dd(bold(l)))/abs(bold(x)-bold(x)'),
 $
 when considering a thin wire carrying $I$.
 
 == "Multipole expansion"
-We can find a multipole expansion for $bold(A)(bold(x))$ as we did for the scalar potential. However, in this case things are annoying, since the $A_i$ are coupled due to our choice of gauge. Hence, we will approach the problem differently.
+We can find a multipole expansion for $bold(A)(bold(x))$ as we did for the scalar potential. However, in this case things are annoying, since the $A_i$ are coupled due to our choice of gauge. Hence, we'll approach the problem differently.
 
-Consider a localised (in small region) distribution $bold(J)(bold(x)')$, which will induce a field at $bold(x)$. Assuming $abs(bold(x)) >> abs(bold(x)')$ we expand
+Consider a localised distribution $bold(J)(bold(x)')$, which'll induce a field at $bold(x)$. Assuming $abs(bold(x)) >> abs(bold(x)')$ we expand
 $
   1/abs(bold(x)-bold(x)') = 1/abs(bold(x)) + (bold(x) dot bold(x)')/abs(bold(x))^3 + dots.c
 $
@@ -145,7 +145,8 @@ $
 One typically defines the magnetic dipole moment
 $
   bold(m) & = 1/2 integral bold(x)' times bold(J) dd(x', 3) \
-          & = I/2 integral.cont bold(x)' times dd(bold(l)).
+          & = I/2 integral.cont bold(x)' times dd(bold(l)) \
+          & = I integral dd(bold(a)).
 $
 Then $bold(A)(bold(x))$ can be written as
 $
@@ -252,13 +253,12 @@ $
 $
 
 == Magnetostatics in macroscopic media
-We have found the laws of magnetostatics in macroscopic media are
+We've found the laws of magnetostatics in macroscopic media are
 $
   curl bold(H) = bold(J)",  " div bold(B) = 0.
 $
-Again, since we made no assumptions regarding the magnetisation, these laws are extremely general.
 
-These imply the following
+These laws imply
 $
   (bold(B)_2 - bold(B)_1) dot bold(n) & = 0 \
   bold(n) times (bold(H)_2-bold(H)_1) & = bold(K),
@@ -287,4 +287,4 @@ $
 $
 implying $mu = mu_0 (1+ chi_m)$.
 
-We are now done with magnetostatics, yay!
+We are now done with magnetostatics!

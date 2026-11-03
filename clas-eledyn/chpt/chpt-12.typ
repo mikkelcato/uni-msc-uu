@@ -48,7 +48,9 @@ $
 Here, the dependence on $d$ is nice and can be used to "tune" the resonance frequencies $omega_(lambda p)$.
 
 === An example
-Consider a cavity created from a waveguide with circular cross-section of radius $R$. We would like to compute $omega_(lambda p)$. One way to do this is by ignoring the cavity the part and simply quantising $k_p$ when we have an expression for $omega_lambda$. Hence, we consider TE modes satisfying
+Consider a cavity created from a waveguide with circular cross-section of radius $R$. We would like to compute $omega_(lambda p)$. One way to do this is by ignoring the cavity the part and simply quantising $k_p$ when we have an expression for $omega_lambda$.
+
+We'll consider TE modes satisfying
 $
   evaluated(pdv(H_z, n))_S = 0,
 $

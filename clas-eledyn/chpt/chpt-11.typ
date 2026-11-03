@@ -112,7 +112,7 @@ $
   E_z & =^"TM" psi(x, y) e^(plus.minus i k z) \
   H_z & =^"TE" psi(x, y) e^(plus.minus i k z).
 $
-Then we eventually find
+Then we eventually find#footnote[Here, we omit the $z$-dependence from $e^(plus.minus i k z)$. This, along with the time-dependence from $e^(-i omega t)$ is simply added after one finds $psi(x, y)$.]
 $
   bold(E)_t (x,y) & =^"TM" plus.minus (i k)/gamma^2 grad_t psi \
   bold(H)_t (x,y) & =^"TE" plus.minus (i k)/gamma^2 grad_t psi,
@@ -142,7 +142,7 @@ which only depends on $gamma$ (i.e. the boundary conditions and geometry) since 
 4. We have $ abs(k_lambda) < sqrt(mu epsilon.alt) omega, $ implying modes inside a waveguide travel quicker(!) than their corresponding free wave $ v_p = omega/k_lambda > 1/sqrt(mu epsilon.alt). $ When $k_lambda -> 0$ we even have $v_p -> oo$!
 
 === An example
-Consider TE waves in a rectangular waveguide with $0 <= x <= a$ and $0 <= y <= b$. The equation for $psi = H_z e^(plus.minus i k z)$ is
+Consider TE waves in a rectangular waveguide with $0 <= x <= a$ and $0 <= y <= b$. The equation for $H_z = psi(x, y) e^(plus.minus i k z)$ is
 $
   0 & = (laplacian_t + gamma^2) psi \
     & = (pdv(, x, 2) + pdv(, y, 2) + gamma^2) psi,

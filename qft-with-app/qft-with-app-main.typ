@@ -18,3 +18,6 @@ We loosely follow the IAS notes on quantum field theory by Witten and Faddeev, a
 #include "chpt/chpt-3.typ"
 #include "chpt/chpt-4.typ"
 #include "chpt/chpt-5.typ"
+#include "chpt/chpt-6.typ"
+#include "chpt/chpt-7.typ"
+#include "chpt/chpt-8.typ"
