@@ -6,202 +6,93 @@
 #import "@preview/inknertia:0.1.0": feynman
 
 // theorem-styling
-#import "@preview/lemmify:0.1.8": *
-#import "@preview/showybox:2.0.4": showybox
+#let thm-counter = counter("theorem")
 
-#let thm-style(thm-type, name, number, body) = {
-  if thm-type == "Theorem" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: red.darken(40%),
-        sep-thickness: 0pt,
-      ),
-      title: [Theorem
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: red.darken(30%),
-        title-color: red.lighten(80%),
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Lemma" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: blue.darken(40%),
-        sep-thickness: 0pt,
-      ),
-      title: [Lemma
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: blue.darken(30%),
-        title-color: blue.lighten(80%),
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Example" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: black,
-        sep-thickness: 0pt,
-      ),
-      title: [Example
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: black,
-        title-color: none,
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Proposition" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: green.darken(40%),
-        sep-thickness: 0pt,
-      ),
-      title: [Proposition
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: green.darken(30%),
-        title-color: green.lighten(80%),
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Corollary" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: orange.darken(40%),
-        sep-thickness: 0pt,
-      ),
-      title: [Corollary
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: orange.darken(30%),
-        title-color: orange.lighten(80%),
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Definition" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: purple.darken(60%),
-        sep-thickness: 0pt,
-      ),
-      title: [Definition
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: purple.darken(40%),
-        title-color: none,
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Exercise" {
-    showybox(
-      title-style: (
-        weight: 1000,
-        color: black,
-        sep-thickness: 0pt,
-      ),
-      title: [Exercise #number
-        #if name != none { [#text(weight: "regular")[(#name)]] }],
-
-      frame: (
-        border-color: black,
-        title-color: none,
-        thickness: (left: 2pt),
-        radius: 0pt,
-      ),
-    )[
-      #body
-    ]
-  } else if thm-type == "Solution" {
-    block(
-      width: 100%,
-      breakable: true,
-    )[
-      #align(left)[
-        #text(weight: "regular", style: "italic")[Solution.]
-        #h(0.5em)
-        #body
-      ]
-    ]
+// environment renderer
+#let thm-env(
+  title,
+  args,
+  boxed: true,
+  numbered: true,
+  ending: none,
+) = {
+  let positional = args.pos()
+  let name = if positional.len() > 1 {
+    positional.at(0)
+  } else {
+    none
   }
+  let body = positional.last()
+
+  block(
+    width: 100%,
+    breakable: true,
+    inset: if boxed { (x: 10pt, y: 10pt) } else { 0pt },
+    stroke: if boxed { .8pt + black } else { none },
+  )[
+    #if numbered {
+      thm-counter.step()
+      context {
+        let chapter = counter(heading.where(level: 1)).get().first() - 1
+        let current = thm-counter.get().first()
+        let n = numbering("1.1", chapter, current)
+
+        if name == none {
+          text(weight: "semibold")[#title #n.]
+        } else {
+          [#text(weight: "semibold")[#title #n] (#emph[#name]).]
+        }
+      }
+    } else {
+      text(weight: "semibold")[#title.]
+    }
+    #h(0.1em)
+    #body
+
+    #if ending != none {
+      align(right)[#ending]
+    }
+  ]
 }
 
+// with boxes
+#let theorem(..args) = thm-env("Theorem", args)
+#let proposition(..args) = thm-env("Proposition", args)
+#let definition(..args) = thm-env("Definition", args)
+#let corollary(..args) = thm-env("Corollary", args)
+#let lemma(..args) = thm-env("Lemma", args)
+#let exercise(..args) = thm-env("Exercise", args)
 
-#let proof-style(thm-type, name, number, body) = block(
-  width: 100%,
-  breakable: true,
-)[
-  #align(left)[
-    #text(weight: "regular", style: "italic")[Proof.]
-    #h(0.5em)
-    #body
-    #h(1fr)
-    $square$
-  ]]
-
-
-
-
-#let (
-  theorem,
-  lemma,
-  corollary,
-  proposition,
-  example,
-  definition,
-  proof,
-  rules: thm-rules,
-) = default-theorems(
-  "thms",
-  thm-styling: thm-style,
-  proof-styling: proof-style,
+// without boxes
+#let remark(..args) = thm-env(
+  "Remark",
+  args,
+  boxed: false,
+  ending: $suit.spade.stroked$,
 )
 
-#let (
-  exercise,
-  sol,
-  rules: exercise-rules,
-) = new-theorems(
-  "exercise-thms",
-  (
-    exercise: "Exercise",
-    sol: "Solution",
-  ),
-  thm-styling: thm-style,
+#let example(..args) = thm-env(
+  "Example",
+  args,
+  boxed: false,
+  ending: $suit.diamond.stroked$,
 )
 
-#let sol = sol.with(numbering: none)
+#let solut(..args) = thm-env(
+  "Solution",
+  args,
+  boxed: false,
+  numbered: false,
+  ending: $suit.club.filled$,
+)
+
+#let proof(..args) = thm-env(
+  "Proof",
+  args,
+  boxed: false,
+  numbered: false,
+  ending: $square$,
+)
 
 /*
 template for main (with title page)
@@ -217,13 +108,17 @@ template for main (with title page)
   set page(
     fill: white,
     paper: "a4",
+    margin: (
+      x: 30mm,
+      y: 27mm,
+    ),
   )
 
   // general text
   set text(
     size: 12pt,
     fill: black,
-    font: "New Computer Modern", // LaTeX font
+    font: "Libertinus Serif", // LaTeX font
   )
 
   v(150pt)
@@ -231,7 +126,7 @@ template for main (with title page)
   set align(center)
   text(size: 24pt, fill: black, title)
 
-  v(15pt)
+  v(10pt)
 
   par(justify: false)[
     #text(size: 12pt, [Notes taken by #name])
@@ -241,7 +136,7 @@ template for main (with title page)
   // abstract
   par(justify: false)[
     #text(
-      size: 12pt,
+      size: 10pt,
       [All errors are mine.],
     )
   ]
@@ -262,11 +157,15 @@ template for main (with title page)
     numbering: "1.",
   )
   show heading: set block(below: 1.2em)
+
+  show heading: set text(weight: "semibold")
   show heading.where(level: 1): set text(18pt, black)
-  show heading.where(level: 2): set text(14pt, black)
+  show heading.where(level: 2): set text(16pt, black)
+  show heading.where(level: 3): set heading(numbering: none)
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
+    thm-counter.update(0)
     it
   }
 
@@ -301,6 +200,7 @@ template for main (with title page)
   set enum(
     indent: 1.3em,
     body-indent: 0.75em,
+    numbering: "(i)",
   )
 
   show enum: set block(breakable: true)
@@ -325,9 +225,6 @@ template for main (with title page)
   pagebreak()
   set align(left)
 
-  show: thm-rules
-  show: exercise-rules
-
   body
 }
 
@@ -345,19 +242,23 @@ template for lecture notes
   set page(
     fill: white,
     paper: "a4",
+    margin: (
+      x: 30mm,
+      y: 27mm,
+    ),
   )
 
   // general text
   set text(
     size: 12pt,
     fill: black,
-    font: "New Computer Modern", // LaTeX font
+    font: "Libertinus Serif", // LaTeX font
   )
 
   v(150pt)
   // title
   set align(center)
-  text(size: 24pt, fill: black, title)
+  text(size: 28pt, fill: black, title, weight: "semibold")
 
   v(20pt)
 
@@ -400,11 +301,15 @@ template for lecture notes
     numbering: "1.",
   )
   show heading: set block(below: 1.2em)
-  show heading.where(level: 1): set text(18pt, black)
-  show heading.where(level: 2): set text(14pt, black)
+
+  show heading: set text(weight: "semibold")
+  show heading.where(level: 1): set text(24pt, black)
+  show heading.where(level: 2): set text(16pt, black)
+  show heading.where(level: 3): set heading(numbering: none)
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
+    thm-counter.update(0)
     it
   }
 
@@ -424,6 +329,7 @@ template for lecture notes
     level: 2,
   ): set block(above: 1.25em)
   outline(depth: 2)
+  show outline: set text(weight: "semibold")
 
   // figures
   set scale(reflow: true)
@@ -439,6 +345,7 @@ template for lecture notes
   set enum(
     indent: 1.3em,
     body-indent: 0.75em,
+    numbering: "(i)",
   )
 
   show enum: set block(breakable: true)
@@ -463,9 +370,6 @@ template for lecture notes
   pagebreak()
   set align(left)
 
-  show: thm-rules
-  show: exercise-rules
-
   body
 }
 
@@ -482,13 +386,17 @@ template for solutions
   set page(
     fill: white,
     paper: "a4",
+    margin: (
+      x: 30mm,
+      y: 27mm,
+    ),
   )
 
   // general text
   set text(
     size: 12pt,
     fill: black,
-    font: "New Computer Modern", // LaTeX font
+    font: "Libertinus Serif", // LaTeX font
   )
 
   v(150pt)
@@ -524,11 +432,15 @@ template for solutions
     numbering: "1.",
   )
   show heading: set block(below: 1.2em)
-  show heading.where(level: 1): set text(18pt, black)
-  show heading.where(level: 2): set text(14pt, black)
+
+  show heading: set text(weight: "semibold")
+  show heading.where(level: 1): set text(24pt, black)
+  show heading.where(level: 2): set text(16pt, black)
+  show heading.where(level: 3): set heading(numbering: none)
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
+    thm-counter.update(0)
     it
   }
   set heading(
@@ -548,6 +460,8 @@ template for solutions
   ): set block(above: 1.25em)
   outline(depth: 2)
 
+  show outline: set text(weight: "semibold")
+
   // figures
   set scale(reflow: true)
   show figure.caption: set text(size: 11pt, style: "italic")
@@ -562,6 +476,7 @@ template for solutions
   set enum(
     indent: 1.3em,
     body-indent: 0.75em,
+    numbering: "(i)",
   )
 
   show enum: set block(breakable: true)
@@ -586,9 +501,6 @@ template for solutions
   pagebreak()
   set align(left)
 
-  show: thm-rules
-  show: exercise-rules
-
   body
 }
 
@@ -602,6 +514,10 @@ template for chapters (no title page, no outline, etc.)
   set page(
     fill: white,
     paper: "a4",
+    margin: (
+      x: 30mm,
+      y: 27mm,
+    ),
     numbering: "1",
   )
 
@@ -609,7 +525,7 @@ template for chapters (no title page, no outline, etc.)
   set text(
     size: 12pt,
     fill: black,
-    font: "New Computer Modern", // LaTeX font
+    font: "Libertinus Serif", // LaTeX font
   )
 
   set par(
@@ -628,11 +544,29 @@ template for chapters (no title page, no outline, etc.)
   )
 
   show heading: set block(below: 1.2em)
-  show heading.where(level: 1): set text(18pt, black)
-  show heading.where(level: 2): set text(14pt, black)
+  show heading: set text(weight: "semibold")
+  // show heading.where(level: 1): set text(18pt, black)
+  show heading.where(level: 2): set text(16pt, black)
+  show heading.where(level: 3): set heading(numbering: none)
+
+  show heading.where(level: 1): it => context {
+    v(1em)
+    align(left)[
+      #text(
+        size: 20pt,
+        "Chapter "
+          + numbering(
+            "1",
+            counter(heading.where(level: 1)).get().first() - 1,
+          ),
+      ) #linebreak() #text(size: 28pt, weight: "semibold", it.body)
+    ]
+    v(.5em)
+  }
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
+    thm-counter.update(0)
     it
   }
 
@@ -650,6 +584,7 @@ template for chapters (no title page, no outline, etc.)
   set enum(
     indent: 1.3em,
     body-indent: 0.75em,
+    numbering: "(i)",
   )
 
   show enum: set block(breakable: true)
@@ -671,9 +606,6 @@ template for chapters (no title page, no outline, etc.)
 
   set align(left)
 
-  show: thm-rules
-  show: exercise-rules
-
   body
 }
 
@@ -682,6 +614,10 @@ template for chapters (no title page, no outline, etc.)
   set page(
     fill: white,
     paper: "a4",
+    margin: (
+      x: 30mm,
+      y: 27mm,
+    ),
     numbering: "1",
   )
 
@@ -689,7 +625,7 @@ template for chapters (no title page, no outline, etc.)
   set text(
     size: 12pt,
     fill: black,
-    font: "New Computer Modern", // LaTeX font
+    font: "Libertinus Serif", // LaTeX font
   )
 
   set par(
@@ -700,11 +636,15 @@ template for chapters (no title page, no outline, etc.)
 
   // headings
   show heading: set block(below: 1.2em)
+
+  show heading: set text(weight: "semibold")
   show heading.where(level: 1): set text(18pt, black)
   show heading.where(level: 2): set text(14pt, black)
+  show heading.where(level: 3): set heading(numbering: none)
 
   show heading.where(level: 1): it => {
     counter(math.equation).update(0)
+    thm-counter.update(0)
     it
   }
 
@@ -722,6 +662,7 @@ template for chapters (no title page, no outline, etc.)
   set enum(
     indent: 1.3em,
     body-indent: 0.75em,
+    numbering: "(i)",
   )
 
   show enum: set block(breakable: true)
@@ -742,9 +683,6 @@ template for chapters (no title page, no outline, etc.)
   )
 
   set align(left)
-
-  show: thm-rules
-  show: exercise-rules
 
   body
 }
